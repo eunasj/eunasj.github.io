@@ -159,3 +159,10 @@ html[dir=rtl] .cmd,html[dir=rtl] .boot,html[dir=rtl] .banner,html[dir=rtl] .out,
 .more{margin-top:14px}
 .tlist{display:grid;gap:18px}
 .back{font-size:12.5px;color:var(--dim)}
+.ventures.two{grid-template-columns:repeat(2,1fr)}
+.out.sub{margin:-4px 0 18px}
+.subcmd{margin:6px 0 12px;white-space:pre-wrap;font-size:14px}
+.subcmd+.soon-box,#apps+.soon-box{margin-top:0}
+#apps{margin-top:28px}
+html[dir=rtl] .subcmd,html[dir=rtl] .out.sub{text-align:left}
+@media (max-width:900px){.ventures.two{grid-template-columns:1fr}}
