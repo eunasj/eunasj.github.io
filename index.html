@@ -6,10 +6,13 @@
 <title>Eunas.J · Founder &amp; AI Transformation Lead</title>
 <meta name="description" content="Eunas.J. Founder and AI transformation lead. 17 years shipping software; now building AI-native products and helping companies become AI-native.">
 <style>
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:url("fonts/ibm-plex-sans-arabic-400-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:500;font-display:swap;src:url("fonts/ibm-plex-sans-arabic-500-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:url("fonts/ibm-plex-sans-arabic-600-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
 :root{
   --bg:#0b0a08;--panel:#12100c;--line:#2a251c;--dim:#6f6656;--fg:#e9e2d0;
   --amber:#ffb347;--amber-2:#ff8a3d;--green:#7ee0a1;--cyan:#7cc7ff;--red:#ff6b5b;--violet:#c3a6ff;
-  --mono:"JetBrains Mono","IBM Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  --mono:"JetBrains Mono","IBM Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,"IBM Plex Sans Arabic",monospace;
 }
 *{box-sizing:border-box}
 html{background:var(--bg)}
@@ -141,6 +144,18 @@ a:hover{text-decoration:underline}
 .tmux .r{padding:0 14px;color:var(--dim);white-space:nowrap}
 .tmux .r b{color:var(--green);font-weight:400}
 
+.lang{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-inline-start:6px}
+.lang button{all:unset;cursor:pointer;padding:1px 9px;font-size:12px;color:var(--dim)}
+.lang button.on{background:var(--amber);color:#000}
+html[dir=rtl] .bar .title{direction:ltr}
+html[dir=rtl] .who h1{line-height:1.45;letter-spacing:0}
+html[dir=rtl] .who p.lead,html[dir=rtl] .v p,html[dir=rtl] .svc span{line-height:1.9}
+html[dir=rtl] .svc div{border-left:0;border-right:2px solid var(--amber);padding:4px 14px 4px 0}
+html[dir=rtl] .imgcat h3 small{margin-left:0;margin-right:10px}
+html[dir=rtl] .imgcat li::before{content:"‹ "}
+html[dir=rtl] .role{letter-spacing:0}
+html[dir=rtl] .v h3,html[dir=rtl] .stat b{direction:ltr;text-align:right}
+html[dir=rtl] .cmd,html[dir=rtl] .boot,html[dir=rtl] .banner,html[dir=rtl] .out,html[dir=rtl] .live,html[dir=rtl] .hints{text-align:left}
 @media (max-width:900px){
   .who,.imgcat{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:span 2}
   .ventures,.svc{grid-template-columns:1fr}.bar nav{display:none}.banner{display:none}.banner-m{display:block}
@@ -155,16 +170,17 @@ a:hover{text-decoration:underline}
 <div class="win">
   <div class="bar">
     <div class="dots"><i></i><i></i><i></i></div>
+    <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ar">ع</button></div>
     <div class="title">eunas@eunasj: ~ — zsh — 120×40</div>
-    <nav><a href="#ventures">ventures</a><a href="#themes">themes</a><a href="#career">career</a><a href="#contact">contact</a></nav>
+    <nav data-ar="&lt;a href=&quot;#ventures&quot;&gt;المشاريع&lt;/a&gt;&lt;a href=&quot;#themes&quot;&gt;القوالب&lt;/a&gt;&lt;a href=&quot;#career&quot;&gt;المسيرة&lt;/a&gt;&lt;a href=&quot;#contact&quot;&gt;تواصل&lt;/a&gt;"><a href="#ventures">ventures</a><a href="#themes">themes</a><a href="#career">career</a><a href="#contact">contact</a></nav>
   </div>
 
   <main class="term" id="term">
 
     <!-- boot -->
     <section class="block" data-step>
-      <div class="boot" id="boot"></div>
-      <pre class="banner" aria-label="Eunas.J">
+      <div class="boot" dir="ltr" id="boot"></div>
+      <pre class="banner" dir="ltr" aria-label="Eunas.J">
 ███████╗██╗   ██╗███╗   ██╗ █████╗ ███████╗        ██╗
 ██╔════╝██║   ██║████╗  ██║██╔══██╗██╔════╝        ██║
 █████╗  ██║   ██║██╔██╗ ██║███████║███████╗        ██║
@@ -176,21 +192,21 @@ a:hover{text-decoration:underline}
 
     <!-- whoami -->
     <section class="block" data-step>
-      <div class="cmd"><span class="p"><b>eunas@eunasj</b><s>:</s>~$</span> whoami</div>
+      <div class="cmd" dir="ltr"><span class="p"><b>eunas@eunasj</b><s>:</s>~$</span> whoami</div>
       <div class="who">
         <div>
-          <div class="role">Founder · AI Transformation Lead</div>
-          <h1>I build <em class="nw">AI-native</em> products,<br>and make companies <span class="nw">AI-native.</span></h1>
-          <p class="lead">17 years of shipping software: from first commit to principal engineer to three-time CTO. Today I run my own ventures, and I help leadership teams turn AI from a slide into <mark>systems, teams and margins</mark>.</p>
+          <div class="role" data-ar="مؤسس · قائد التحوّل بالذكاء الاصطناعي">Founder · AI Transformation Lead</div>
+          <h1 data-ar="أبني منتجات &lt;em&gt;قائمة على الذكاء الاصطناعي&lt;/em&gt;،&lt;br&gt;وأحوّل الشركات لتعمل به.">I build <em class="nw">AI-native</em> products,<br>and make companies <span class="nw">AI-native.</span></h1>
+          <p class="lead" data-ar="17 عامًا في بناء البرمجيات وإطلاقها: من أول سطر كود إلى مهندس رئيسي، ثم مدير تقني لثلاث شركات. اليوم أدير مشاريعي الخاصة، وأساعد فرق القيادة على تحويل الذكاء الاصطناعي من شريحة في عرض تقديمي إلى &lt;mark&gt;أنظمة وفرق وأرباح&lt;/mark&gt;.">17 years of shipping software: from first commit to principal engineer to three-time CTO. Today I run my own ventures, and I help leadership teams turn AI from a slide into <mark>systems, teams and margins</mark>.</p>
         </div>
         <div class="card-id">
           <dl>
-            <dt>name</dt><dd>Eunas.J</dd>
-            <dt>legal</dt><dd class="c-dim">Younis Jad</dd>
-            <dt>role</dt><dd class="c-amber">founder, ai transformation</dd>
-            <dt>uptime</dt><dd>17 years</dd>
-            <dt>based</dt><dd>Cairo, Egypt</dd>
-            <dt>stack</dt><dd><span class="chip">go</span><span class="chip">python</span><span class="chip">typescript</span><span class="chip">llms</span><span class="chip">aws</span></dd>
+            <dt data-ar="الاسم">name</dt><dd>Eunas.J</dd>
+            <dt data-ar="الاسم القانوني">legal</dt><dd class="c-dim">Younis Jad</dd>
+            <dt data-ar="الدور">role</dt><dd class="c-amber" data-ar="مؤسس، تحوّل بالذكاء الاصطناعي">founder, ai transformation</dd>
+            <dt data-ar="الخبرة">uptime</dt><dd data-ar="17 عامًا">17 years</dd>
+            <dt data-ar="المقر">based</dt><dd data-ar="القاهرة، مصر">Cairo, Egypt</dd>
+            <dt data-ar="التقنيات">stack</dt><dd><span class="chip">go</span><span class="chip">python</span><span class="chip">typescript</span><span class="chip">llms</span><span class="chip">aws</span></dd>
           </dl>
         </div>
       </div>
@@ -198,111 +214,111 @@ a:hover{text-decoration:underline}
 
     <!-- stats -->
     <section class="block" data-step>
-      <div class="cmd"><span class="p"><b>eunas@eunasj</b><s>:</s>~$</span> uptime --human</div>
+      <div class="cmd" dir="ltr"><span class="p"><b>eunas@eunasj</b><s>:</s>~$</span> uptime --human</div>
       <div class="stats">
-        <div class="stat"><b data-count="17">0</b><span>years shipping</span><div class="meter"><i data-w="100"></i></div></div>
-        <div class="stat"><b data-count="3" data-suffix="×">0</b><span>CTO seats</span><div class="meter"><i data-w="60"></i></div></div>
-        <div class="stat"><b data-count="15" data-suffix="+">0</b><span>engineers led</span><div class="meter"><i data-w="75"></i></div></div>
-        <div class="stat"><b data-count="30" data-prefix="−" data-suffix="%">0</b><span>cloud spend cut</span><div class="meter"><i data-w="30"></i></div></div>
-        <div class="stat"><b data-count="50" data-prefix="+" data-suffix="%">0</b><span>platform throughput</span><div class="meter"><i data-w="50"></i></div></div>
+        <div class="stat"><b data-count="17">0</b><span data-ar="عامًا من الإطلاق">years shipping</span><div class="meter"><i data-w="100"></i></div></div>
+        <div class="stat"><b data-count="3" data-suffix="×">0</b><span data-ar="مناصب مدير تقني">CTO seats</span><div class="meter"><i data-w="60"></i></div></div>
+        <div class="stat"><b data-count="15" data-suffix="+">0</b><span data-ar="مهندسًا تحت قيادتي">engineers led</span><div class="meter"><i data-w="75"></i></div></div>
+        <div class="stat"><b data-count="30" data-prefix="−" data-suffix="%">0</b><span data-ar="خفض تكلفة السحابة">cloud spend cut</span><div class="meter"><i data-w="30"></i></div></div>
+        <div class="stat"><b data-count="50" data-prefix="+" data-suffix="%">0</b><span data-ar="زيادة أداء المنصة">platform throughput</span><div class="meter"><i data-w="50"></i></div></div>
       </div>
     </section>
 
     <!-- ventures -->
     <section class="block" data-step id="ventures">
-      <div class="cmd"><span class="p"><b>eunas@eunasj</b><s>:</s>~$</span> ls -la ~/ventures</div>
-      <div class="ls-head"><span>permissions</span><span>name</span><span>status</span></div>
+      <div class="cmd" dir="ltr"><span class="p"><b>eunas@eunasj</b><s>:</s>~$</span> ls -la ~/ventures</div>
+      <div class="ls-head" data-ar="&lt;span&gt;الصلاحيات&lt;/span&gt;&lt;span&gt;الاسم&lt;/span&gt;&lt;span&gt;الحالة&lt;/span&gt;"><span>permissions</span><span>name</span><span>status</span></div>
       <div class="ventures">
         <a class="v veskens" href="#ventures">
-          <span class="perm">drwxr-xr-x  founder</span>
+          <span class="perm" dir="ltr">drwxr-xr-x  founder</span>
           <h3>Veskens/</h3>
-          <span class="tag">Hiring certainty, built in.</span>
-          <p>An AI-vetted engineering network. Candidates go through staged AI vetting and live coding, so companies hire engineers they can trust from day one.</p>
-          <div class="foot"><span class="status c-cyan">building</span><span class="go">cd veskens →</span></div>
+          <span class="tag" data-ar="يقين في التوظيف، من الأساس.">Hiring certainty, built in.</span>
+          <p data-ar="شبكة مهندسين يقيّمهم الذكاء الاصطناعي. يمر المرشحون بمراحل تقييم ذكية واختبار برمجة مباشر، لتوظّف الشركات مهندسين تثق بهم من اليوم الأول.">An AI-vetted engineering network. Candidates go through staged AI vetting and live coding, so companies hire engineers they can trust from day one.</p>
+          <div class="foot"><span class="status c-cyan" data-ar="قيد البناء">building</span><span class="go" dir="ltr">cd veskens →</span></div>
         </a>
         <a class="v feneri" href="#ventures">
-          <span class="perm">drwxr-xr-x  founder</span>
+          <span class="perm" dir="ltr">drwxr-xr-x  founder</span>
           <h3>Feneri/</h3>
-          <span class="tag">Emotional intelligence, as an engine.</span>
-          <p>An emotional-intelligence model company. One engine, four surfaces: a consumer reflection app, a developer console, and an API, SDK and MCP server for teams.</p>
-          <div class="foot"><span class="status c-violet">building</span><span class="go">cd feneri →</span></div>
+          <span class="tag" data-ar="الذكاء العاطفي، كمحرّك.">Emotional intelligence, as an engine.</span>
+          <p data-ar="شركة نماذج للذكاء العاطفي. محرّك واحد بأربع واجهات: تطبيق للتأمل الذاتي، ولوحة للمطورين، وواجهة برمجة وحزم تطوير وخادم MCP للفرق.">An emotional-intelligence model company. One engine, four surfaces: a consumer reflection app, a developer console, and an API, SDK and MCP server for teams.</p>
+          <div class="foot"><span class="status c-violet" data-ar="قيد البناء">building</span><span class="go" dir="ltr">cd feneri →</span></div>
         </a>
         <a class="v nabd" href="#themes">
-          <span class="perm">drwxr-xr-x  maker</span>
+          <span class="perm" dir="ltr">drwxr-xr-x  maker</span>
           <h3>Eunas.J Themes/</h3>
-          <span class="tag">Storefronts for Saudi merchants.</span>
-          <p>Arabic-first themes for the Zid commerce platform. Nabd ships first, with 25 themes on the 2027 roadmap.</p>
-          <div class="foot"><span class="status c-green">shipping</span><span class="go">cd themes →</span></div>
+          <span class="tag" data-ar="واجهات متاجر للتجار في السعودية.">Storefronts for Saudi merchants.</span>
+          <p data-ar="قوالب عربية أولًا لمنصة زد. نبض أولها، و25 قالبًا ضمن خطة 2027.">Arabic-first themes for the Zid commerce platform. Nabd ships first, with 25 themes on the 2027 roadmap.</p>
+          <div class="foot"><span class="status c-green" data-ar="متاح">shipping</span><span class="go" dir="ltr">cd themes →</span></div>
         </a>
       </div>
     </section>
 
     <!-- themes -->
     <section class="block" data-step id="themes">
-      <div class="cmd"><span class="p"><b>eunas@eunasj</b><s>:</s>~/themes$</span> imgcat nabd.png &amp;&amp; cat nabd/README</div>
+      <div class="cmd" dir="ltr"><span class="p"><b>eunas@eunasj</b><s>:</s>~/themes$</span> imgcat nabd.png &amp;&amp; cat nabd/README</div>
       <div class="imgcat">
         <div class="shot"><img src="img/nabd.jpg" alt="Nabd theme on desktop and mobile"></div>
         <div>
-          <h3>Nabd <small>v1.0 · Zid theme store</small></h3>
+          <h3 data-ar="نبض &lt;small&gt;الإصدار 1.0 · متجر قوالب زد&lt;/small&gt;">Nabd <small>v1.0 · Zid theme store</small></h3>
           <ul>
-            <li>Arabic-first, full English version</li>
-            <li>5 ready-made stores, from one product to hundreds</li>
-            <li>13 Saudi seasons, switched with one setting</li>
-            <li>40 home sections, 8 fonts, full shape control</li>
+            <li data-ar="عربي أولًا، مع نسخة إنجليزية كاملة">Arabic-first, full English version</li>
+            <li data-ar="5 متاجر جاهزة، من منتج واحد إلى المئات">5 ready-made stores, from one product to hundreds</li>
+            <li data-ar="13 موسمًا سعوديًا بخيار واحد">13 Saudi seasons, switched with one setting</li>
+            <li data-ar="40 قسمًا للرئيسية و8 خطوط وتحكم كامل بالشكل">40 home sections, 8 fonts, full shape control</li>
           </ul>
           <div class="btns" id="guides">
-            <a class="btn" href="https://amygc0.dev.zid.store/" target="_blank" rel="noopener">live demo ↗</a>
-            <span class="btn ghost" aria-disabled="true">guide: coming soon</span>
+            <a class="btn" href="https://amygc0.dev.zid.store/" target="_blank" rel="noopener" data-ar="المتجر التجريبي ↗">live demo ↗</a>
+            <a class="btn" href="https://eunasj.github.io/guides/ar/nabd/" target="_blank" rel="noopener" data-ar="دليل القالب ↗">theme guide ↗</a>
           </div>
-          <div class="roadmap">roadmap 2027 <span class="bar2">█</span><span class="c-dim">░░░░░░░░░░░░░░░░░░░░░░░░</span> 1/25 themes</div>
+          <div class="roadmap" data-ar="خطة 2027 &lt;span class=&quot;bar2&quot;&gt;█&lt;/span&gt;&lt;span class=&quot;c-dim&quot;&gt;░░░░░░░░░░░░░░░░░░░░░░░░&lt;/span&gt; 1/25 قالب">roadmap 2027 <span class="bar2">█</span><span class="c-dim">░░░░░░░░░░░░░░░░░░░░░░░░</span> 1/25 themes</div>
         </div>
       </div>
     </section>
 
     <!-- career -->
     <section class="block" data-step id="career">
-      <div class="cmd"><span class="p"><b>eunas@eunasj</b><s>:</s>~$</span> git log --graph --oneline career</div>
+      <div class="cmd" dir="ltr"><span class="p"><b>eunas@eunasj</b><s>:</s>~$</span> git log --graph --oneline career</div>
       <div class="log">
-        <div class="row"><span class="g">*</span><span class="h">2026</span><span class="msg"><span class="tagx">(HEAD → founder)</span> <b>Veskens, Feneri, Eunas.J Themes</b> <span>building my own ventures</span></span></div>
-        <div class="row"><span class="g">*</span><span class="h">2026</span><span class="msg"><b>CTO &amp; technical advisor · Kee Platforms</b> <span>fintech and lending platform, Go + Python</span></span></div>
-        <div class="row"><span class="g">*</span><span class="h">2025</span><span class="msg"><b>Founding CTO · TravelFlow</b> <span>built the team and a GenAI trip-planning platform from zero</span></span></div>
-        <div class="row"><span class="g">*</span><span class="h">2025</span><span class="msg"><b>CTO · Macqueen</b> <span>engineering transformation, AI-assisted delivery, observability</span></span></div>
-        <div class="row"><span class="g">*</span><span class="h">2021</span><span class="msg"><b>Principal engineer &amp; R&amp;D lead · Stably</b> <span>digital-asset fintech, settlement infrastructure, AI-driven QA</span></span></div>
-        <div class="row"><span class="g">*</span><span class="h">2013</span><span class="msg"><b>Senior → principal engineer · KSI</b> <span>led 15+ engineers, AWS migration (−30% cost, +50% throughput)</span></span></div>
+        <div class="row"><span class="g">*</span><span class="h" dir="ltr">2026</span><span class="msg" data-ar="&lt;span class=&quot;tagx&quot;&gt;(HEAD → founder)&lt;/span&gt; &lt;b&gt;Veskens وFeneri وEunas.J Themes&lt;/b&gt; &lt;span&gt;أبني مشاريعي الخاصة&lt;/span&gt;"><span class="tagx">(HEAD → founder)</span> <b>Veskens, Feneri, Eunas.J Themes</b> <span>building my own ventures</span></span></div>
+        <div class="row"><span class="g">*</span><span class="h" dir="ltr">2026</span><span class="msg" data-ar="&lt;b&gt;مدير تقني ومستشار · Kee Platforms&lt;/b&gt; &lt;span&gt;منصة تقنية مالية وإقراض، Go وPython&lt;/span&gt;"><b>CTO &amp; technical advisor · Kee Platforms</b> <span>fintech and lending platform, Go + Python</span></span></div>
+        <div class="row"><span class="g">*</span><span class="h" dir="ltr">2025</span><span class="msg" data-ar="&lt;b&gt;مدير تقني مؤسس · TravelFlow&lt;/b&gt; &lt;span&gt;بنيت الفريق ومنصة لتخطيط الرحلات بالذكاء الاصطناعي التوليدي من الصفر&lt;/span&gt;"><b>Founding CTO · TravelFlow</b> <span>built the team and a GenAI trip-planning platform from zero</span></span></div>
+        <div class="row"><span class="g">*</span><span class="h" dir="ltr">2025</span><span class="msg" data-ar="&lt;b&gt;مدير تقني · Macqueen&lt;/b&gt; &lt;span&gt;تحوّل هندسي، وتطوير بمساعدة الذكاء الاصطناعي، ومراقبة الأنظمة&lt;/span&gt;"><b>CTO · Macqueen</b> <span>engineering transformation, AI-assisted delivery, observability</span></span></div>
+        <div class="row"><span class="g">*</span><span class="h" dir="ltr">2021</span><span class="msg" data-ar="&lt;b&gt;مهندس رئيسي وقائد البحث والتطوير · Stably&lt;/b&gt; &lt;span&gt;تقنية مالية للأصول الرقمية، وبنية التسويات، واختبار بالذكاء الاصطناعي&lt;/span&gt;"><b>Principal engineer &amp; R&amp;D lead · Stably</b> <span>digital-asset fintech, settlement infrastructure, AI-driven QA</span></span></div>
+        <div class="row"><span class="g">*</span><span class="h" dir="ltr">2013</span><span class="msg" data-ar="&lt;b&gt;مهندس أول ثم مهندس رئيسي · KSI&lt;/b&gt; &lt;span&gt;قيادة أكثر من 15 مهندسًا، والانتقال إلى AWS (خفض التكلفة 30% وزيادة الأداء 50%)&lt;/span&gt;"><b>Senior → principal engineer · KSI</b> <span>led 15+ engineers, AWS migration (−30% cost, +50% throughput)</span></span></div>
       </div>
     </section>
 
     <!-- services -->
     <section class="block" data-step>
-      <div class="cmd"><span class="p"><b>eunas@eunasj</b><s>:</s>~$</span> man hire-eunas</div>
+      <div class="cmd" dir="ltr"><span class="p"><b>eunas@eunasj</b><s>:</s>~$</span> man hire-eunas</div>
       <div class="svc">
-        <div><b>AI transformation</b><span>Find where AI pays off in your business, then build it: the roadmap, the systems and the team habits.</span></div>
-        <div><b>Fractional CTO</b><span>Architecture, hiring and delivery for startups going from zero to one or from one to scale.</span></div>
-        <div><b>Product builds</b><span>AI-native products shipped end to end, by someone who has run the platform in production.</span></div>
+        <div data-ar="&lt;b&gt;التحوّل بالذكاء الاصطناعي&lt;/b&gt;&lt;span&gt;أحدد أين يحقق الذكاء الاصطناعي عائدًا في عملك، ثم أبنيه: الخطة والأنظمة وعادات الفريق.&lt;/span&gt;"><b>AI transformation</b><span>Find where AI pays off in your business, then build it: the roadmap, the systems and the team habits.</span></div>
+        <div data-ar="&lt;b&gt;مدير تقني بدوام جزئي&lt;/b&gt;&lt;span&gt;البنية والتوظيف والتسليم للشركات الناشئة، من الفكرة إلى الإطلاق ومن الإطلاق إلى التوسع.&lt;/span&gt;"><b>Fractional CTO</b><span>Architecture, hiring and delivery for startups going from zero to one or from one to scale.</span></div>
+        <div data-ar="&lt;b&gt;بناء المنتجات&lt;/b&gt;&lt;span&gt;منتجات قائمة على الذكاء الاصطناعي من الفكرة إلى الإطلاق، على يد من شغّل منصات حقيقية في الإنتاج.&lt;/span&gt;"><b>Product builds</b><span>AI-native products shipped end to end, by someone who has run the platform in production.</span></div>
       </div>
     </section>
 
     <!-- contact -->
     <section class="block" data-step id="contact">
-      <div class="cmd"><span class="p"><b>eunas@eunasj</b><s>:</s>~$</span> cat contact.json</div>
-      <div class="out">{<br>
+      <div class="cmd" dir="ltr"><span class="p"><b>eunas@eunasj</b><s>:</s>~$</span> cat contact.json</div>
+      <div class="out" dir="ltr">{<br>
         &nbsp;&nbsp;<span class="c-cyan">"github"</span>: <a href="https://github.com/eunasj">"github.com/eunasj"</a>,<br>
-        &nbsp;&nbsp;<span class="c-cyan">"theme_guides"</span>: <span class="c-dim">"coming soon"</span><br>}</div>
+        &nbsp;&nbsp;<span class="c-cyan">"theme_guides"</span>: <a href="https://eunasj.github.io/guides/">"eunasj.github.io/guides"</a><br>}</div>
     </section>
 
     <!-- live shell -->
     <section class="block" data-step>
       <div id="shell-out"></div>
-      <label class="live"><span class="p"><b>eunas@eunasj</b><s>:</s>~$</span>&nbsp;<input id="shell" autocomplete="off" spellcheck="false" aria-label="Type a command" placeholder="type help"><span class="cursor" aria-hidden="true"></span></label>
-      <div class="hints"><button data-c="help">help</button><button data-c="ventures">ventures</button><button data-c="themes">themes</button><button data-c="career">career</button><button data-c="contact">contact</button><button data-c="sudo hire eunas">sudo hire eunas</button></div>
+      <label class="live" dir="ltr"><span class="p"><b>eunas@eunasj</b><s>:</s>~$</span>&nbsp;<input id="shell" autocomplete="off" spellcheck="false" aria-label="Type a command" placeholder="type help" data-ph-ar="اكتب help"><span class="cursor" aria-hidden="true"></span></label>
+      <div class="hints" dir="ltr"><button data-c="help">help</button><button data-c="ventures">ventures</button><button data-c="themes">themes</button><button data-c="career">career</button><button data-c="contact">contact</button><button data-c="sudo hire eunas">sudo hire eunas</button></div>
     </section>
   </main>
 </div>
 
 <footer class="tmux">
   <span class="s">eunasj</span>
-  <nav id="tabs"><a href="#term" class="on">0:home</a><a href="#ventures">1:ventures</a><a href="#themes">2:themes</a><a href="#career">3:career</a><a href="#contact">4:contact</a></nav>
-  <span class="r"><b>●</b> all systems shipping · <span id="clock"></span> Cairo</span>
+  <nav id="tabs" data-ar="&lt;a href=&quot;#term&quot; class=&quot;on&quot;&gt;0:الرئيسية&lt;/a&gt;&lt;a href=&quot;#ventures&quot;&gt;1:المشاريع&lt;/a&gt;&lt;a href=&quot;#themes&quot;&gt;2:القوالب&lt;/a&gt;&lt;a href=&quot;#career&quot;&gt;3:المسيرة&lt;/a&gt;&lt;a href=&quot;#contact&quot;&gt;4:تواصل&lt;/a&gt;"><a href="#term" class="on">0:home</a><a href="#ventures">1:ventures</a><a href="#themes">2:themes</a><a href="#career">3:career</a><a href="#contact">4:contact</a></nav>
+  <span class="r" data-ar="&lt;b&gt;●&lt;/b&gt; كل الأنظمة تعمل · &lt;span id=&quot;clock&quot;&gt;&lt;/span&gt; القاهرة"><b>●</b> all systems shipping · <span id="clock"></span> Cairo</span>
 </footer>
 
 <script>
@@ -345,19 +361,35 @@ const R={
  'sudo hire eunas':'[sudo] password for you: ••••••••\naccess granted. Opening contact…',
  ls:'ventures/  themes/  career.log  contact.json  mission.md',
 };
+const open_={guides:'https://eunasj.github.io/guides/'};
 const jump={ventures:'ventures',themes:'themes',career:'career',contact:'contact','sudo hire eunas':'contact',guides:'guides'};
 function run(c){c=c.trim();if(!c)return;
   if(c==='clear'){out.innerHTML='';return}
   const l=document.createElement('div');l.className='line';
-  l.innerHTML='<span class="p"><b>eunas@eunasj</b><s>:</s>~$</span> '+c.replace(/</g,'&lt;')+'\n<span class="'+(R[c]?'c-amber':'c-red')+'">'+(R[c]||'zsh: command not found: '+c.replace(/</g,'&lt;')+' (try help)')+'</span>';
+  l.innerHTML='<span class="p"><b>eunas@eunasj</b><s>:</s>~$</span> '+c.replace(/</g,'&lt;')+'\n<span class="'+(R[c]?'c-amber':'c-red')+'">'+((document.documentElement.lang==='ar'&&AR_R[c])||R[c]||'zsh: command not found: '+c.replace(/</g,'&lt;')+' (try help)')+'</span>';
   out.appendChild(l);
-  if(jump[c])setTimeout(()=>document.getElementById(jump[c]).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),500);
+  if(open_[c])setTimeout(()=>window.open(open_[c],'_blank','noopener'),400);
+  if(jump[c]&&!open_[c])setTimeout(()=>document.getElementById(jump[c]).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),500);
 }
 inp.addEventListener('keydown',e=>{if(e.key==='Enter'){run(inp.value);inp.value=''}});
 document.querySelectorAll('.hints button').forEach(b=>b.onclick=()=>{run(b.dataset.c);inp.focus()});
 addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}});
-function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Cairo'})}
+function tick(){const k=document.getElementById('clock');if(k)k.textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Cairo'})}
 tick();setInterval(tick,30000);
+const AR_R={help:'الأوامر: whoami  ventures  themes  career  contact  guides  clear',guides:'جارٍ فتح أدلة القوالب ↗',whoami:'Eunas.J: مؤسس وقائد التحوّل بالذكاء الاصطناعي. 17 عامًا في بناء البرمجيات.',ventures:'veskens/  feneri/  themes/     ← الانتقال إلى المشاريع',themes:'نبض (الإصدار 1.0، زد)     ← الانتقال إلى القوالب',career:'مدير تقني 3 مرات · مهندس رئيسي · قيادة +15 مهندسًا     ← الانتقال إلى المسيرة',contact:'← الانتقال إلى التواصل','sudo hire eunas':'[sudo] كلمة المرور: ••••••••\nتم منح الصلاحية. جارٍ فتح التواصل…'};
+function setLang(l){
+  const ar=l==='ar';document.documentElement.lang=l;document.documentElement.dir=ar?'rtl':'ltr';
+  document.querySelectorAll('[data-ar]').forEach(e=>{if(e.dataset.en===undefined)e.dataset.en=e.innerHTML;e.innerHTML=ar?e.dataset.ar:e.dataset.en});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  inp.placeholder=ar?inp.dataset.phAr:'type help';
+  document.title=ar?'Eunas.J · مؤسس وقائد التحوّل بالذكاء الاصطناعي':'Eunas.J · Founder & AI Transformation Lead';
+  try{localStorage.setItem('lang',l)}catch(e){}
+  const u=new URL(location);ar?u.searchParams.set('lang','ar'):u.searchParams.delete('lang');history.replaceState(null,'',u);
+  tick();
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(new URLSearchParams(location.search).get('lang')||(()=>{try{return localStorage.getItem('lang')}catch(e){}})()||'en');
+
 </script>
 </body>
 </html>
