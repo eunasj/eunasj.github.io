@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Themes · Eunas.J</title>
+<meta name="description" content="Arabic-first storefront themes for Zid merchants by Eunas.J.">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<div class="win">
+  <div class="bar">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ar">ع</button></div>
+    <div class="title">eunas@eunasj: ~/themes — zsh</div>
+    <nav data-ar="&lt;a href=&quot;../&quot;&gt;الرئيسية&lt;/a&gt;&lt;a href=&quot;../#apps&quot;&gt;التطبيقات&lt;/a&gt;&lt;a href=&quot;../#contact&quot;&gt;تواصل&lt;/a&gt;"><a href="../">home</a><a href="../#apps">apps</a><a href="../#contact">contact</a></nav>
+  </div>
+  <main class="term">
+    <section class="block show">
+      <a class="back" href="../" dir="ltr">← cd ~</a>
+      <div class="cmd" dir="ltr" style="margin-top:14px"><span class="p"><b>eunas@eunasj</b><s>:</s>~/themes$</span> ls -la</div>
+      <p class="lead" data-ar="قوالب عربية أولًا لمتاجر زد، مبنية لتجار السعودية. لكل قالب متجر تجريبي ودليل استخدام كامل بالعربية والإنجليزية.">Arabic-first storefront themes for Zid, built for Saudi merchants. Every theme comes with a live demo and a full guide in Arabic and English.</p>
+      <div class="tlist">
+        <div class="imgcat">
+          <div class="shot"><img src="../img/nabd.jpg" alt="Nabd theme on desktop and mobile"></div>
+          <div>
+            <h3 data-ar="نبض &lt;small&gt;الإصدار 1.0 · متجر قوالب زد&lt;/small&gt;">Nabd <small>v1.0 · Zid theme store</small></h3>
+            <p class="c-dim" style="font-size:13.5px;margin:8px 0 0" data-ar="للقهوة المختصة والمحامص والمشروبات والهدايا.">For specialty coffee, roasteries, drinks and gifts.</p>
+            <ul>
+              <li data-ar="عربي أولًا، مع نسخة إنجليزية كاملة">Arabic-first, full English version</li>
+              <li data-ar="5 متاجر جاهزة، من منتج واحد إلى المئات">5 ready-made stores, from one product to hundreds</li>
+              <li data-ar="13 موسمًا سعوديًا بخيار واحد">13 Saudi seasons, switched with one setting</li>
+              <li data-ar="39 قسمًا للصفحة و8 خطوط وتحكم كامل بالشكل">39 page sections, 8 fonts, full shape control</li>
+            </ul>
+            <div class="btns">
+              <a class="btn" href="https://amygc0.dev.zid.store/" target="_blank" rel="noopener" data-ar="المتجر التجريبي ↗">live demo ↗</a>
+              <a class="btn" href="https://eunasj.github.io/guides/en/nabd/" data-guide="nabd/" target="_blank" rel="noopener" data-ar="دليل القالب ↗">theme guide ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="soon-box"><span dir="ltr">mkdir next-theme/</span><b data-ar="القالب القادم قيد العمل.">The next theme is in the works.</b><span class="st" data-ar="قريبًا">coming soon</span></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+const guideUrl=p=>'https://eunasj.github.io/guides/'+(document.documentElement.lang==='ar'?'ar':'en')+'/'+p;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-guide]');if(a)a.href=guideUrl(a.dataset.guide)});
+function setLang(l){
+  const ar=l==='ar';document.documentElement.lang=l;document.documentElement.dir=ar?'rtl':'ltr';
+  document.querySelectorAll('[data-ar]').forEach(e=>{if(e.dataset.en===undefined)e.dataset.en=e.innerHTML;e.innerHTML=ar?e.dataset.ar:e.dataset.en});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  document.title=ar?'القوالب · Eunas.J':'Themes · Eunas.J';
+  try{localStorage.setItem('lang',l)}catch(e){}
+  const u=new URL(location);ar?u.searchParams.set('lang','ar'):u.searchParams.delete('lang');history.replaceState(null,'',u);
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(new URLSearchParams(location.search).get('lang')||(()=>{try{return localStorage.getItem('lang')}catch(e){}})()||'en');
+</script>
+</body>
+</html>

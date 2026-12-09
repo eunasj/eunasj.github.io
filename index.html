@@ -5,165 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eunas.J · Founder &amp; AI Transformation Lead</title>
 <meta name="description" content="Eunas.J. Founder and AI transformation lead. 17 years shipping software; now building AI-native products and helping companies become AI-native.">
-<style>
-@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:url("fonts/ibm-plex-sans-arabic-400-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
-@font-face{font-family:"IBM Plex Sans Arabic";font-weight:500;font-display:swap;src:url("fonts/ibm-plex-sans-arabic-500-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
-@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:url("fonts/ibm-plex-sans-arabic-600-arabic.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
-:root{
-  --bg:#0b0a08;--panel:#12100c;--line:#2a251c;--dim:#6f6656;--fg:#e9e2d0;
-  --amber:#ffb347;--amber-2:#ff8a3d;--green:#7ee0a1;--cyan:#7cc7ff;--red:#ff6b5b;--violet:#c3a6ff;
-  --mono:"JetBrains Mono","IBM Plex Mono","SF Mono",ui-monospace,Menlo,Consolas,"IBM Plex Sans Arabic",monospace;
-}
-*{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;color:var(--fg);font:400 15px/1.65 var(--mono);min-height:100vh;
-  background:
-    radial-gradient(1200px 600px at 80% -10%,rgba(255,138,61,.10),transparent 60%),
-    radial-gradient(900px 500px at -10% 110%,rgba(124,199,255,.06),transparent 60%),var(--bg)}
-/* CRT texture */
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
-  background:repeating-linear-gradient(to bottom,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
-a{color:var(--cyan);text-decoration:none}
-a:hover{text-decoration:underline}
-::selection{background:var(--amber);color:#000}
+<link rel="stylesheet" href="site.css">
 
-/* window */
-.win{max-width:1180px;margin:28px auto 90px;border:1px solid var(--line);border-radius:12px;background:rgba(18,16,12,.86);
-  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,179,71,.04),inset 0 1px 0 rgba(255,255,255,.03);overflow:hidden}
-.bar{display:flex;align-items:center;gap:14px;height:42px;padding:0 16px;border-bottom:1px solid var(--line);background:#0f0d0a;font-size:12px;color:var(--dim)}
-.dots{display:flex;gap:8px}.dots i{width:12px;height:12px;border-radius:50%;background:#3a332a}
-.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
-.bar .title{flex:1;text-align:center}
-.bar nav{display:flex;gap:16px}
-.bar nav a{color:var(--dim)}.bar nav a:hover{color:var(--amber);text-decoration:none}
-.term{padding:28px clamp(16px,4vw,44px) 40px}
-
-/* text helpers */
-.p{color:var(--green)}.p b{color:var(--cyan);font-weight:400}.p s{text-decoration:none;color:var(--fg)}
-.cmd{margin:34px 0 12px;white-space:pre-wrap}
-.block+.block{margin-top:44px}
-.cmd{margin-top:0}
-.c-amber{color:var(--amber)}.c-dim{color:var(--dim)}.c-green{color:var(--green)}.c-cyan{color:var(--cyan)}.c-red{color:var(--red)}.c-violet{color:var(--violet)}
-.cursor{display:inline-block;width:.6em;height:1.15em;background:var(--amber);vertical-align:-.2em;animation:blink 1.05s steps(1) infinite;margin-inline-start:2px}
-@keyframes blink{50%{opacity:0}}
-.out{padding-left:2ch}
-.block{opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
-.block.show{opacity:1;transform:none}
-
-/* boot */
-.boot{color:var(--dim);font-size:13px;line-height:1.55}
-.boot .ok{color:var(--green)}
-.banner{margin:18px 0 6px;color:var(--amber);font-size:clamp(5px,1.05vw,12.5px);line-height:1.08;white-space:pre;
-  text-shadow:0 0 18px rgba(255,179,71,.35);overflow:hidden}
-.banner-m{display:none;font-size:42px;line-height:1;color:var(--amber);letter-spacing:-.02em;margin:18px 0 4px;text-shadow:0 0 18px rgba(255,179,71,.35)}
-
-/* whoami */
-.who{display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:start}
-.who h1{font:600 clamp(26px,3vw,40px)/1.15 var(--mono);margin:0 0 6px;letter-spacing:-.02em;color:var(--fg)}
-.who h1 em{font-style:normal;color:var(--amber)}
-.nw{white-space:nowrap}
-.who .role{color:var(--amber-2);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
-.who p.lead{font-size:16.5px;max-width:38em;margin:18px 0 0;color:#d7cfbb}
-.who p.lead mark{background:none;color:var(--amber)}
-.card-id{border:1px solid var(--line);border-radius:8px;padding:16px 18px;font-size:13px;background:rgba(0,0,0,.25)}
-.card-id dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}
-.card-id dt{color:var(--dim)}.card-id dd{margin:0}
-.chip{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:0 7px;font-size:12px;color:var(--dim);margin:2px 4px 2px 0}
-
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.stat{background:var(--panel);padding:16px 16px 14px}
-.stat b{display:block;font-size:30px;font-weight:600;color:var(--amber);line-height:1.1}
-.stat span{font-size:12px;color:var(--dim)}
-.meter{height:6px;background:#221d16;margin-top:10px;border-radius:3px;overflow:hidden}
-.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--amber-2),var(--amber));width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
-
-/* ventures */
-.ls-head{font-size:12px;color:var(--dim);display:grid;grid-template-columns:110px 1fr 120px;gap:12px;padding:0 4px 6px;border-bottom:1px dashed var(--line)}
-.ventures{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
-.v{position:relative;border:1px solid var(--line);border-radius:8px;padding:18px;background:linear-gradient(180deg,rgba(255,255,255,.015),transparent);transition:.25s;display:flex;flex-direction:column;min-height:250px}
-.v:hover{border-color:#5a4a33;transform:translateY(-2px);text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.v .perm{font-size:11.5px;color:var(--dim)}
-.v h3{margin:8px 0 2px;font-size:22px;font-weight:600;color:var(--fg)}
-.v .tag{color:var(--amber);font-size:13px}
-.v p{color:#bfb7a3;font-size:13.5px;margin:12px 0 14px;flex:1}
-.v .foot{display:flex;justify-content:space-between;align-items:center;font-size:12px}
-.status{display:inline-flex;align-items:center;gap:6px}
-.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
-.v .go{color:var(--cyan)}
-.v.feneri{--glow:var(--violet)}.v.veskens{--glow:var(--cyan)}.v.nabd{--glow:var(--amber)}
-.v::before{content:"";position:absolute;inset:-1px;border-radius:8px;padding:1px;background:linear-gradient(140deg,var(--glow),transparent 40%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;pointer-events:none}
-
-/* themes / imgcat */
-.imgcat{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:16px;background:rgba(0,0,0,.2)}
-.imgcat .shot{position:relative;border-radius:4px;overflow:hidden}
-.imgcat img{display:block;width:100%;filter:saturate(.95) contrast(1.02)}
-.imgcat .shot::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.12) 0 1px,transparent 1px 3px);pointer-events:none}
-.imgcat h3{margin:0;font-size:24px;font-weight:600}
-.imgcat h3 small{font-size:13px;color:var(--dim);font-weight:400;margin-left:10px}
-.imgcat ul{list-style:none;padding:0;margin:14px 0 18px;font-size:13.5px;color:#cfc7b3}
-.imgcat li::before{content:"› ";color:var(--amber)}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--amber);color:var(--amber);padding:7px 14px;border-radius:4px;font-size:13px}
-.btn:hover{background:var(--amber);color:#000;text-decoration:none}
-.btn.ghost{border-color:var(--line);color:var(--fg)}
-.btn.ghost:hover{border-color:var(--fg);background:transparent;color:var(--fg)}
-.roadmap{margin-top:12px;font-size:12.5px;color:var(--dim)}
-.roadmap .bar2{display:inline-block;letter-spacing:-1px;color:var(--amber)}
-
-/* git log */
-.log{font-size:14px}
-.log .row{display:grid;grid-template-columns:28px 76px 1fr;gap:8px;align-items:start;padding:3px 0}
-.log .g{color:var(--amber);white-space:pre}
-.log .h{color:var(--amber-2)}
-.log .tagx{color:var(--green)}
-.log .msg b{font-weight:500;color:var(--fg)}
-.log .msg span{color:var(--dim)}
-
-/* services */
-.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.svc div{border-left:2px solid var(--amber);padding:4px 0 4px 14px}
-.svc b{display:block;color:var(--fg);font-weight:600;margin-bottom:4px}
-.svc span{color:#bfb7a3;font-size:13.5px}
-
-/* prompt */
-.live{margin-top:36px;display:flex;align-items:center;gap:0;flex-wrap:wrap}
-.live input{all:unset;flex:1;min-width:120px;color:var(--fg);caret-color:var(--amber)}
-.hints{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}
-.hints button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:4px;padding:2px 9px;font-size:12px;color:var(--dim)}
-.hints button:hover{color:var(--amber);border-color:var(--amber)}
-#shell-out .line{white-space:pre-wrap}
-
-/* tmux status */
-.tmux{position:fixed;left:0;right:0;bottom:0;z-index:40;height:30px;display:flex;align-items:center;font-size:12.5px;background:#1a160f;border-top:1px solid var(--line)}
-.tmux .s{background:var(--amber);color:#000;padding:0 12px;height:100%;display:flex;align-items:center;font-weight:600}
-.tmux nav{display:flex;flex:1;overflow:auto}
-.tmux nav a{color:var(--dim);padding:0 12px;white-space:nowrap}
-.tmux nav a.on,.tmux nav a:hover{color:var(--fg);text-decoration:none;background:#2a2318}
-.tmux .r{padding:0 14px;color:var(--dim);white-space:nowrap}
-.tmux .r b{color:var(--green);font-weight:400}
-
-.lang{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-inline-start:6px}
-.lang button{all:unset;cursor:pointer;padding:1px 9px;font-size:12px;color:var(--dim)}
-.lang button.on{background:var(--amber);color:#000}
-html[dir=rtl] .bar .title{direction:ltr}
-html[dir=rtl] .who h1{line-height:1.45;letter-spacing:0}
-html[dir=rtl] .who p.lead,html[dir=rtl] .v p,html[dir=rtl] .svc span{line-height:1.9}
-html[dir=rtl] .svc div{border-left:0;border-right:2px solid var(--amber);padding:4px 14px 4px 0}
-html[dir=rtl] .imgcat h3 small{margin-left:0;margin-right:10px}
-html[dir=rtl] .imgcat li::before{content:"‹ "}
-html[dir=rtl] .role{letter-spacing:0}
-html[dir=rtl] .v h3,html[dir=rtl] .stat b{direction:ltr;text-align:right}
-html[dir=rtl] .cmd,html[dir=rtl] .boot,html[dir=rtl] .banner,html[dir=rtl] .out,html[dir=rtl] .live,html[dir=rtl] .hints{text-align:left}
-@media (max-width:900px){
-  .who,.imgcat{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stat:last-child{grid-column:span 2}
-  .ventures,.svc{grid-template-columns:1fr}.bar nav{display:none}.banner{display:none}.banner-m{display:block}
-  .win{margin:0 0 40px;border-radius:0;border-left:0;border-right:0}.tmux .r{display:none}
-  .log .row{grid-template-columns:22px 1fr}.log .h{display:none}
-}
-@media (prefers-reduced-motion:reduce){.block{opacity:1;transform:none;transition:none}.cursor{animation:none}.meter i{transition:none}}
-</style>
 </head>
 <body>
 
@@ -172,7 +15,7 @@ html[dir=rtl] .cmd,html[dir=rtl] .boot,html[dir=rtl] .banner,html[dir=rtl] .out,
     <div class="dots"><i></i><i></i><i></i></div>
     <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ar">ع</button></div>
     <div class="title">eunas@eunasj: ~ — zsh — 120×40</div>
-    <nav data-ar="&lt;a href=&quot;#ventures&quot;&gt;المشاريع&lt;/a&gt;&lt;a href=&quot;#themes&quot;&gt;القوالب&lt;/a&gt;&lt;a href=&quot;#career&quot;&gt;المسيرة&lt;/a&gt;&lt;a href=&quot;#contact&quot;&gt;تواصل&lt;/a&gt;"><a href="#ventures">ventures</a><a href="#themes">themes</a><a href="#career">career</a><a href="#contact">contact</a></nav>
+    <nav data-ar="&lt;a href=&quot;#ventures&quot;&gt;المشاريع&lt;/a&gt;&lt;a href=&quot;#themes&quot;&gt;القوالب&lt;/a&gt;&lt;a href=&quot;#apps&quot;&gt;التطبيقات&lt;/a&gt;&lt;a href=&quot;#career&quot;&gt;المسيرة&lt;/a&gt;&lt;a href=&quot;#contact&quot;&gt;تواصل&lt;/a&gt;"><a href="#ventures">ventures</a><a href="#themes">themes</a><a href="#apps">apps</a><a href="#career">career</a><a href="#contact">contact</a></nav>
   </div>
 
   <main class="term" id="term">
@@ -247,7 +90,7 @@ html[dir=rtl] .cmd,html[dir=rtl] .boot,html[dir=rtl] .banner,html[dir=rtl] .out,
           <span class="perm" dir="ltr">drwxr-xr-x  maker</span>
           <h3>Eunas.J Themes/</h3>
           <span class="tag" data-ar="واجهات متاجر للتجار في السعودية.">Storefronts for Saudi merchants.</span>
-          <p data-ar="قوالب عربية أولًا لمنصة زد. نبض أولها، و25 قالبًا ضمن خطة 2027.">Arabic-first themes for the Zid commerce platform. Nabd ships first, with 25 themes on the 2027 roadmap.</p>
+          <p data-ar="قوالب عربية أولًا لمنصة زد. ونبض أولها.">Arabic-first themes for the Zid commerce platform. Nabd is the first.</p>
           <div class="foot"><span class="status c-green" data-ar="متاح">shipping</span><span class="go" dir="ltr">cd themes →</span></div>
         </a>
       </div>
@@ -264,15 +107,21 @@ html[dir=rtl] .cmd,html[dir=rtl] .boot,html[dir=rtl] .banner,html[dir=rtl] .out,
             <li data-ar="عربي أولًا، مع نسخة إنجليزية كاملة">Arabic-first, full English version</li>
             <li data-ar="5 متاجر جاهزة، من منتج واحد إلى المئات">5 ready-made stores, from one product to hundreds</li>
             <li data-ar="13 موسمًا سعوديًا بخيار واحد">13 Saudi seasons, switched with one setting</li>
-            <li data-ar="40 قسمًا للرئيسية و8 خطوط وتحكم كامل بالشكل">40 home sections, 8 fonts, full shape control</li>
+            <li data-ar="39 قسمًا للصفحة و8 خطوط وتحكم كامل بالشكل">39 page sections, 8 fonts, full shape control</li>
           </ul>
           <div class="btns" id="guides">
             <a class="btn" href="https://amygc0.dev.zid.store/" target="_blank" rel="noopener" data-ar="المتجر التجريبي ↗">live demo ↗</a>
             <a class="btn" href="https://eunasj.github.io/guides/en/nabd/" data-guide="nabd/" target="_blank" rel="noopener" data-ar="دليل القالب ↗">theme guide ↗</a>
           </div>
-          <div class="roadmap" data-ar="خطة 2027 &lt;span class=&quot;bar2&quot;&gt;█&lt;/span&gt;&lt;span class=&quot;c-dim&quot;&gt;░░░░░░░░░░░░░░░░░░░░░░░░&lt;/span&gt; 1/25 قالب">roadmap 2027 <span class="bar2">█</span><span class="c-dim">░░░░░░░░░░░░░░░░░░░░░░░░</span> 1/25 themes</div>
         </div>
       </div>
+      <div class="more"><a class="btn ghost" href="themes/" data-ar="كل القوالب ←">ls ~/themes → all themes</a></div>
+    </section>
+
+    <!-- apps -->
+    <section class="block" data-step id="apps">
+      <div class="cmd" dir="ltr"><span class="p"><b>eunas@eunasj</b><s>:</s>~$</span> ls ~/apps</div>
+      <div class="soon-box"><span dir="ltr">total 0</span><b data-ar="تطبيقات لتجار زد، قيد البناء.">Apps for Zid merchants, in the works.</b><span class="st" data-ar="قريبًا">coming soon</span></div>
     </section>
 
     <!-- career -->
@@ -319,7 +168,7 @@ html[dir=rtl] .cmd,html[dir=rtl] .boot,html[dir=rtl] .banner,html[dir=rtl] .out,
 
 <footer class="tmux">
   <span class="s">eunasj</span>
-  <nav id="tabs" data-ar="&lt;a href=&quot;#term&quot; class=&quot;on&quot;&gt;0:الرئيسية&lt;/a&gt;&lt;a href=&quot;#ventures&quot;&gt;1:المشاريع&lt;/a&gt;&lt;a href=&quot;#themes&quot;&gt;2:القوالب&lt;/a&gt;&lt;a href=&quot;#career&quot;&gt;3:المسيرة&lt;/a&gt;&lt;a href=&quot;#contact&quot;&gt;4:تواصل&lt;/a&gt;"><a href="#term" class="on">0:home</a><a href="#ventures">1:ventures</a><a href="#themes">2:themes</a><a href="#career">3:career</a><a href="#contact">4:contact</a></nav>
+  <nav id="tabs" data-ar="&lt;a href=&quot;#term&quot; class=&quot;on&quot;&gt;0:الرئيسية&lt;/a&gt;&lt;a href=&quot;#ventures&quot;&gt;1:المشاريع&lt;/a&gt;&lt;a href=&quot;#themes&quot;&gt;2:القوالب&lt;/a&gt;&lt;a href=&quot;#apps&quot;&gt;3:التطبيقات&lt;/a&gt;&lt;a href=&quot;#career&quot;&gt;4:المسيرة&lt;/a&gt;&lt;a href=&quot;#contact&quot;&gt;5:تواصل&lt;/a&gt;"><a href="#term" class="on">0:home</a><a href="#ventures">1:ventures</a><a href="#themes">2:themes</a><a href="#apps">3:apps</a><a href="#career">4:career</a><a href="#contact">5:contact</a></nav>
   <span class="r" data-ar="&lt;b&gt;●&lt;/b&gt; كل الأنظمة تعمل · &lt;span id=&quot;clock&quot;&gt;&lt;/span&gt; القاهرة"><b>●</b> all systems shipping · <span id="clock"></span> Cairo</span>
 </footer>
 
@@ -353,7 +202,7 @@ function countUp(){
 // live shell
 const out=document.getElementById('shell-out'),inp=document.getElementById('shell');
 const R={
- help:'commands: whoami  ventures  themes  career  contact  guides  clear',
+ help:'commands: whoami  ventures  themes  apps  career  contact  guides  clear',apps:'~/apps is empty for now: coming soon',
  whoami:'Eunas.J: founder and AI transformation lead. 17 years shipping software.',
  ventures:'veskens/  feneri/  themes/     → scrolling to ~/ventures',
  themes:'nabd  (v1.0, Zid)     → scrolling to ~/themes',
@@ -366,7 +215,7 @@ const R={
 const guideUrl=p=>'https://eunasj.github.io/guides/'+(document.documentElement.lang==='ar'?'ar':'en')+'/'+p;
 document.addEventListener('click',e=>{const a=e.target.closest('[data-guide]');if(a)a.href=guideUrl(a.dataset.guide)});
 const open_={get guides(){return guideUrl('index.html')}};
-const jump={ventures:'ventures',themes:'themes',career:'career',contact:'contact','sudo hire eunas':'contact',guides:'guides'};
+const jump={ventures:'ventures',themes:'themes',apps:'apps',career:'career',contact:'contact','sudo hire eunas':'contact',guides:'guides'};
 function run(c){c=c.trim();if(!c)return;
   if(c==='clear'){out.innerHTML='';return}
   const l=document.createElement('div');l.className='line';
@@ -380,7 +229,7 @@ document.querySelectorAll('.hints button').forEach(b=>b.onclick=()=>{run(b.datas
 addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}});
 function tick(){const k=document.getElementById('clock');if(k)k.textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Cairo'})}
 tick();setInterval(tick,30000);
-const AR_R={help:'الأوامر: whoami  ventures  themes  career  contact  guides  clear',guides:'جارٍ فتح أدلة القوالب ↗',whoami:'Eunas.J: مؤسس وقائد التحوّل بالذكاء الاصطناعي. 17 عامًا في بناء البرمجيات.',ventures:'veskens/  feneri/  themes/     ← الانتقال إلى المشاريع',themes:'نبض (الإصدار 1.0، زد)     ← الانتقال إلى القوالب',career:'مدير تقني 3 مرات · مهندس رئيسي · قيادة +15 مهندسًا     ← الانتقال إلى المسيرة',contact:'← الانتقال إلى التواصل','sudo hire eunas':'[sudo] كلمة المرور: ••••••••\nتم منح الصلاحية. جارٍ فتح التواصل…'};
+const AR_R={help:'الأوامر: whoami  ventures  themes  apps  career  contact  guides  clear',apps:'لا تطبيقات بعد: قريبًا',guides:'جارٍ فتح أدلة القوالب ↗',whoami:'Eunas.J: مؤسس وقائد التحوّل بالذكاء الاصطناعي. 17 عامًا في بناء البرمجيات.',ventures:'veskens/  feneri/  themes/     ← الانتقال إلى المشاريع',themes:'نبض (الإصدار 1.0، زد)     ← الانتقال إلى القوالب',career:'مدير تقني 3 مرات · مهندس رئيسي · قيادة +15 مهندسًا     ← الانتقال إلى المسيرة',contact:'← الانتقال إلى التواصل','sudo hire eunas':'[sudo] كلمة المرور: ••••••••\nتم منح الصلاحية. جارٍ فتح التواصل…'};
 function setLang(l){
   const ar=l==='ar';document.documentElement.lang=l;document.documentElement.dir=ar?'rtl':'ltr';
   document.querySelectorAll('[data-ar]').forEach(e=>{if(e.dataset.en===undefined)e.dataset.en=e.innerHTML;e.innerHTML=ar?e.dataset.ar:e.dataset.en});
