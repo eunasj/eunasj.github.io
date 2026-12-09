@@ -49,6 +49,7 @@
             <dt data-ar="الدور">role</dt><dd class="c-amber" data-ar="تحوّل المنتجات بالذكاء الاصطناعي، رائد أعمال، مدير تقني بدوام جزئي">ai product transformation, entrepreneur, fractional cto</dd>
             <dt data-ar="الخبرة">uptime</dt><dd data-ar="17 عامًا">17 years</dd>
             <dt data-ar="المقر">based</dt><dd data-ar="القاهرة، مصر">Cairo, Egypt</dd>
+            <dt data-ar="السيرة">cv</dt><dd><a href="Eunas.J-CV.pdf" download data-ar="تحميل PDF ↓">download pdf ↓</a></dd>
             <dt data-ar="التقنيات">stack</dt><dd><span class="chip">go</span><span class="chip">python</span><span class="chip">typescript</span><span class="chip">llms</span><span class="chip">aws</span></dd>
           </dl>
         </div>
@@ -144,6 +145,7 @@
       <div class="out" dir="ltr">{<br>
         &nbsp;&nbsp;<span class="c-cyan">"email"</span>: <a href="mailto:eunas.ja@gmail.com">"eunas.ja@gmail.com"</a>,<br>
         &nbsp;&nbsp;<span class="c-cyan">"whatsapp"</span>: <a href="https://wa.me/201152006117?text=%23eunasj-site%0A%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20Eunas%20/%20Hi%20Eunas%2C%20" target="_blank" rel="noopener">"+20 115 200 6117"</a>,<br>
+        &nbsp;&nbsp;<span class="c-cyan">"cv"</span>: <a href="Eunas.J-CV.pdf" download data-ar="&quot;Eunas.J-CV.pdf ↓&quot; (تحميل)">"Eunas.J-CV.pdf ↓"</a>,<br>
         &nbsp;&nbsp;<span class="c-cyan">"github"</span>: <a href="https://github.com/eunasj">"github.com/eunasj"</a>,<br>
         &nbsp;&nbsp;<span class="c-cyan">"theme_guides"</span>: <a href="https://eunasj.github.io/guides/en/index.html" data-guide="index.html" target="_blank" rel="noopener">"eunasj.github.io/guides"</a><br>}</div>
     </section>
@@ -152,7 +154,7 @@
     <section class="block" data-step>
       <div id="shell-out"></div>
       <label class="live" dir="ltr"><span class="p"><b>eunas@eunasj</b><s>:</s>~$</span>&nbsp;<input id="shell" autocomplete="off" spellcheck="false" aria-label="Type a command" placeholder="type help" data-ph-ar="اكتب help"><span class="cursor" aria-hidden="true"></span></label>
-      <div class="hints" dir="ltr"><button data-c="help">help</button><button data-c="ventures">ventures</button><button data-c="products">products</button><button data-c="career">career</button><button data-c="contact">contact</button><button data-c="sudo hire eunas">sudo hire eunas</button></div>
+      <div class="hints" dir="ltr"><button data-c="help">help</button><button data-c="ventures">ventures</button><button data-c="products">products</button><button data-c="career">career</button><button data-c="contact">contact</button><button data-c="cv">cv</button><button data-c="sudo hire eunas">sudo hire eunas</button></div>
     </section>
   </main>
 </div>
@@ -194,7 +196,7 @@ function countUp(){
 // live shell
 const out=document.getElementById('shell-out'),inp=document.getElementById('shell');
 const R={
- help:'commands: whoami  ventures  products  themes  apps  career  contact  guides  clear',apps:'~/apps is empty for now: coming soon',
+ help:'commands: whoami  ventures  products  themes  apps  career  contact  guides  cv  clear',apps:'~/apps is empty for now: coming soon',
  whoami:'Eunas.J: AI product transformation engineer, entrepreneur, fractional CTO. 17 years shipping software.',
  ventures:'veskens/  feneri/     → scrolling to ~/ventures',
  products:'themes/  apps/     → scrolling to ~/products',
@@ -202,12 +204,13 @@ const R={
  career:'3× fractional CTO · principal engineer · 15+ engineers led     → scrolling to career',
  contact:'→ scrolling to contact.json',
  guides:'opening theme guides ↗',
+ cv:'opening Eunas.J-CV.pdf ↓',
  'sudo hire eunas':'[sudo] password for you: ••••••••\naccess granted. Opening contact…',
  ls:'ventures/  products/  career.log  contact.json  mission.md',
 };
 const guideUrl=p=>'https://eunasj.github.io/guides/'+(document.documentElement.lang==='ar'?'ar':'en')+'/'+p;
 document.addEventListener('click',e=>{const a=e.target.closest('[data-guide]');if(a)a.href=guideUrl(a.dataset.guide)});
-const open_={get guides(){return guideUrl('index.html')}};
+const open_={get guides(){return guideUrl('index.html')},cv:'Eunas.J-CV.pdf'};
 const jump={ventures:'ventures',products:'products',themes:'themes',apps:'apps',career:'career',contact:'contact','sudo hire eunas':'contact',guides:'guides'};
 function run(c){c=c.trim();if(!c)return;
   if(c==='clear'){out.innerHTML='';return}
@@ -222,7 +225,7 @@ document.querySelectorAll('.hints button').forEach(b=>b.onclick=()=>{run(b.datas
 addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();inp.focus()}});
 function tick(){const k=document.getElementById('clock');if(k)k.textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Cairo'})}
 tick();setInterval(tick,30000);
-const AR_R={help:'الأوامر: whoami  ventures  products  themes  apps  career  contact  guides  clear',apps:'لا تطبيقات بعد: قريبًا',guides:'جارٍ فتح أدلة القوالب ↗',whoami:'Eunas.J: مهندس تحوّل المنتجات بالذكاء الاصطناعي، رائد أعمال، مدير تقني بدوام جزئي. 17 عامًا في بناء البرمجيات.',ventures:'veskens/  feneri/     ← الانتقال إلى المشاريع',products:'themes/  apps/     ← الانتقال إلى المنتجات',themes:'نبض (الإصدار 1.0، زد)     ← الانتقال إلى القوالب',career:'مدير تقني بدوام جزئي 3 مرات · مهندس رئيسي · قيادة +15 مهندسًا     ← الانتقال إلى المسيرة',contact:'← الانتقال إلى التواصل','sudo hire eunas':'[sudo] كلمة المرور: ••••••••\nتم منح الصلاحية. جارٍ فتح التواصل…'};
+const AR_R={help:'الأوامر: whoami  ventures  products  themes  apps  career  contact  guides  cv  clear',apps:'لا تطبيقات بعد: قريبًا',guides:'جارٍ فتح أدلة القوالب ↗',cv:'جارٍ فتح السيرة الذاتية ↓',whoami:'Eunas.J: مهندس تحوّل المنتجات بالذكاء الاصطناعي، رائد أعمال، مدير تقني بدوام جزئي. 17 عامًا في بناء البرمجيات.',ventures:'veskens/  feneri/     ← الانتقال إلى المشاريع',products:'themes/  apps/     ← الانتقال إلى المنتجات',themes:'نبض (الإصدار 1.0، زد)     ← الانتقال إلى القوالب',career:'مدير تقني بدوام جزئي 3 مرات · مهندس رئيسي · قيادة +15 مهندسًا     ← الانتقال إلى المسيرة',contact:'← الانتقال إلى التواصل','sudo hire eunas':'[sudo] كلمة المرور: ••••••••\nتم منح الصلاحية. جارٍ فتح التواصل…'};
 function setLang(l){
   const ar=l==='ar';document.documentElement.lang=l;document.documentElement.dir=ar?'rtl':'ltr';
   document.querySelectorAll('[data-ar]').forEach(e=>{if(e.dataset.en===undefined)e.dataset.en=e.innerHTML;e.innerHTML=ar?e.dataset.ar:e.dataset.en});
