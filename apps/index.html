@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps · Eunas.J</title>
+<meta name="description" content="Apps for Zid merchants by Eunas.J.">
+<link rel="canonical" href="https://eunasj.github.io/apps/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eunas.J">
+<meta property="og:url" content="https://eunasj.github.io/apps/">
+<meta property="og:title" content="Apps · Eunas.J">
+<meta property="og:description" content="Apps for Zid merchants by Eunas.J.">
+<meta property="og:image" content="https://eunasj.github.io/img/nabra/og.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://eunasj.github.io/img/nabra/og.jpg">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<div class="win">
+  <div class="bar">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="ar">ع</button></div>
+    <div class="title">eunas@eunasj: ~/apps — zsh</div>
+    <nav data-ar="&lt;a href=&quot;../&quot;&gt;الرئيسية&lt;/a&gt;&lt;a href=&quot;../themes/&quot;&gt;القوالب&lt;/a&gt;&lt;a href=&quot;../#contact&quot;&gt;تواصل&lt;/a&gt;"><a href="../">home</a><a href="../themes/">themes</a><a href="../#contact">contact</a></nav>
+  </div>
+  <main class="term">
+    <section class="block show">
+      <a class="back" href="../" dir="ltr">← cd ~</a>
+      <div class="cmd" dir="ltr" style="margin-top:14px"><span class="p"><b>eunas@eunasj</b><s>:</s>~/apps$</span> ls -la</div>
+      <p class="lead" data-ar="تطبيقات لتجار زد، عربية أولًا. لكل تطبيق دليل استخدام كامل بالعربية والإنجليزية ودعم على واتساب.">Arabic-first apps for Zid merchants. Every app comes with a full guide in Arabic and English and WhatsApp support.</p>
+      <div class="tlist">
+        <div class="imgcat">
+          <div class="shot"><img src="../img/nabra/og.jpg" alt="Nabra by Feneri: early warnings and store health"></div>
+          <div>
+            <h3 data-ar="نبرة من فنري &lt;small&gt;الإصدار 1.0 · سوق تطبيقات زد&lt;/small&gt;">Nabra by Feneri <small>v1.0 · Zid App Market</small></h3>
+            <p class="c-dim" style="font-size:13.5px;margin:8px 0 0" data-ar="يقرأ تقييمات متجرك وطلبات عملائك بالذكاء الاصطناعي، وينبّهك مبكرًا، ويجهّز الرد.">Reads your store's reviews and customer requests with AI, warns you early, and drafts the reply.</p>
+            <ul>
+              <li data-ar="إنذارات مبكرة وصحة المتجر أسبوعًا بأسبوع">Early warnings and store health, week by week</li>
+              <li data-ar="ردود مقترحة ورسائل واتساب للعملاء">Suggested replies and WhatsApp messages to customers</li>
+              <li data-ar="تذاكر بوابة العملاء مرتبة حسب الأولوية">Customer portal tickets ranked by urgency</li>
+              <li data-ar="ملخص «ماذا يقول العملاء» في صفحة المنتج">“What customers say” on product pages</li>
+            </ul>
+            <div class="btns">
+              <a class="btn" href="nabra/" data-ar="دليل التطبيق ←">user guide →</a>
+            </div>
+          </div>
+        </div>
+        <div class="soon-box"><span dir="ltr">mkdir next-app/</span><b data-ar="التطبيق القادم قيد العمل.">The next app is in the works.</b><span class="st" data-ar="قريبًا">coming soon</span></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+function setLang(l){
+  const ar=l==='ar';document.documentElement.lang=l;document.documentElement.dir=ar?'rtl':'ltr';
+  document.querySelectorAll('[data-ar]').forEach(e=>{if(e.dataset.en===undefined)e.dataset.en=e.innerHTML;e.innerHTML=ar?e.dataset.ar:e.dataset.en});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  document.title=ar?'التطبيقات · Eunas.J':'Apps · Eunas.J';
+  try{localStorage.setItem('lang',l)}catch(e){}
+  const u=new URL(location);ar?u.searchParams.set('lang','ar'):u.searchParams.delete('lang');history.replaceState(null,'',u);
+}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(new URLSearchParams(location.search).get('lang')||(()=>{try{return localStorage.getItem('lang')}catch(e){}})()||'en');
+</script>
+</body>
+</html>
